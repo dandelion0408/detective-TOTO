@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>メロンパン事件</title>
+  <style>
+    :root { --maxw: 920px; }
+    * { box-sizing: border-box; }
+    body{
+      margin:0; padding:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      background:#faf7ff;
+      color:#2b2b2b;
+      line-height:1.5;
+    }
+    header{
+      padding: 20px 16px 8px;
+      text-align:center;
+    }
+    h1{
+      margin: 6px 0 0;
+      font-size: 34px;
+      letter-spacing: .02em;
+    }
+    .sub{
+      margin: 10px auto 0;
+      max-width: var(--maxw);
+      padding: 0 16px;
+      font-size: 18px;
+    }
+    main{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+    }
+    .bubble{
+      background: #ffffff;
+      border: 2px solid #eee6ff;
+      border-radius: 18px;
+      padding: 14px 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      margin: 10px 0 18px;
+      font-size: 20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .card{
+      background:#fff;
+      border: 2px solid #f0ecff;
+      border-radius: 16px;
+      padding: 14px 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+    }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .card p{
+      margin:0;
+      font-size: 20px;
+    }
+    .section-title{
+      margin: 18px 0 10px;
+      font-size: 24px;
+    }
+    .buttons{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    button{
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 20px;
+      cursor:pointer;
+      background:#efe6ff;
+      color:#2b2b2b;
+      box-shadow: 0 6px 14px rgba(0,0,0,.08);
+      transition: transform .05s ease;
+    }
+    button:active{ transform: translateY(1px); }
+    button:focus{ outline: 3px solid rgba(120,80,255,.25); outline-offset: 2px; }
+    .result{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      font-size: 20px;
+      border: 2px solid #f0ecff;
+      background:#fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+    }
+    .ok{ border-color:#d7f5dd; background:#f6fffa; }
+    .ng{ border-color:#ffe1e1; background:#fff7f7; }
+    .hidden{ display:none; }
+    .note{
+      font-size: 16px;
+      opacity:.75;
+      margin-top: 8px;
+    }
+    .pill{
+      display:inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background:#fff2cc;
+      border: 1px solid #ffe7a6;
+      font-size: 14px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>メロンパン事件</h1>
+    <div class="sub">もりまち商店街のパンやさんで、メロンパンが1こ なくなった！</div>
+  </header>
+
+  <main>
+    <div class="bubble" id="intro">
+      🧸 <b>テディ探偵トト</b>：<br/>
+      「たいへん！ メロンパンが 1こ きえちゃった。<br/>
+      しょうげん と てがかり を よんで、<b>うそを ついているのは だれか</b> さがそう！」
+    </div>
+
+    <h2 class="section-title">しょうげん</h2>
+    <div class="grid" aria-label="証言">
+      <div class="card">
+        <h3>🐰 ウサピ</h3>
+        <p>「わたしは あさから こうえんに いたよ。」</p>
+      </div>
+      <div class="card">
+        <h3>🐿 リスケ</h3>
+        <p>「パンやさんには いってないよ。」</p>
+      </div>
+      <div class="card">
+        <h3>🐶 ポチ</h3>
+        <p>「きょうは あめだったから、そとには いってないよ。」</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">てがかり</h2>
+    <div class="grid" aria-label="手がかり">
+      <div class="card">
+        <h3>🔎 てがかり 1</h3>
+        <p>「きょうは ずっと はれていた」</p>
+      </div>
+      <div class="card">
+        <h3>🔎 てがかり 2</h3>
+        <p>「パンやさんの まえに どろの あしあと」</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">しつもん</h2>
+    <div class="card">
+      <h3>うそを ついているのは だれ？ <span class="pill">えらんでね</span></h3>
+      <div class="buttons" id="suspectButtons">
+        <button data-suspect="usapi">ウサピ</button>
+        <button data-suspect="risuke">リスケ</button>
+        <button data-suspect="pochi">ポチ</button>
+      </div>
+
+      <div id="suspectResult" class="result hidden" role="status" aria-live="polite"></div>
+
+      <div id="reasonArea" class="hidden" style="margin-top:14px;">
+        <h3 style="margin: 6px 0 8px; font-size:22px;">どうして？（りゆうをえらんでね）</h3>
+        <div class="buttons" id="reasonButtons">
+          <button data-reason="A">A：てんきが ちがうから</button>
+          <button data-reason="B">B：どろの あしあとが あるから</button>
+          <button data-reason="C">C：なんとなく</button>
+        </div>
+        <div id="reasonResult" class="result hidden" role="status" aria-live="polite"></div>
+        <div class="note">※ りゆうは、はんにんが せいかいのときだけ でてくるよ。</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const correctSuspect = "pochi";
+    const correctReason = "A";
+
+    const suspectResult = document.getElementById("suspectResult");
+    const reasonArea = document.getElementById("reasonArea");
+    const reasonResult = document.getElementById("reasonResult");
+
+    function showResult(el, ok, html){
+      el.classList.remove("hidden","ok","ng");
+      el.classList.add(ok ? "ok" : "ng");
+      el.innerHTML = html;
+    }
+
+    document.getElementById("suspectButtons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if(!btn) return;
+
+      const pick = btn.dataset.suspect;
+
+      // allow retry anytime
+      reasonArea.classList.add("hidden");
+      reasonResult.classList.add("hidden");
+
+      if(pick === correctSuspect){
+        showResult(
+          suspectResult,
+          true,
+          "✅ <b>せいかい！</b><br/>やった！ トト：ばっちり！ よく よんだね。<br/>つぎに「どうして？」も えらんでみよう。"
+        );
+        reasonArea.classList.remove("hidden");
+      }else{
+        showResult(
+          suspectResult,
+          false,
+          "❌ <b>ざんねん…</b><br/>トト：もういちど しょうげんと てがかりを よんでみよう。"
+        );
+      }
+    });
+
+    document.getElementById("reasonButtons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if(!btn) return;
+
+      const pick = btn.dataset.reason;
+
+      if(pick === correctReason){
+        showResult(
+          reasonResult,
+          true,
+          "✅ <b>せいかい！</b><br/>トト：そう！「あめだった」って いったのが うそだったね。<br/>（てがかり：きょうは ずっと はれていた）"
+        );
+      }else{
+        showResult(
+          reasonResult,
+          false,
+          "❌ <b>ちがうよ</b><br/>トト：てがかりの「てんき」を もういちど みてみよう。"
+        );
+      }
+    });
+  </script>
+</body>
+</html>
